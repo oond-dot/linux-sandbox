@@ -1,0 +1,20 @@
+name: Launch Linux Shell Environment
+
+on:
+  workflow_dispatch:
+
+jobs:
+  interactive-shell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Spin Up Interactive Terminal
+        uses: owenthereal/action-upterm@v2
+        with:
+          limit-access-to-actor: true
+          wait-timeout-minutes: 10
